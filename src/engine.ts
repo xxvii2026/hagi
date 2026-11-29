@@ -106,7 +106,15 @@ export async function resume(): Promise<{ wallet: Hex; address: string | null } 
 
 /** Reload when the user switches account in their wallet, so one account's notes never show under another. */
 export function watchWallet() {
-  provider()?.on?.('accountsChanged', () => { if (!local) location.reload() })
+  // Only a real switch to a different account reloads. Wallets also fire this event on first connect, on a
+  // chain switch, or with the same account again, and reloading on those sent mobile wallets into a loop.
+  ;(provider() as any)?.on?.('accountsChanged', (list: unknown) => {
+    if (local) return
+    const next = Array.isArray(list) && typeof list[0] === 'string' ? list[0].toLowerCase() : null
+    if (!account) return // nothing was signed in yet, so there is nothing to protect
+    if (next === account.toLowerCase()) return
+    location.reload()
+  })
 }
 
 /** Derives the vault keys from one signature. The signature is kept for this tab only. */

@@ -30,8 +30,8 @@ export default function BetaGate({ onPass }: { onPass: () => void }) {
     setErr('')
     try {
       if (!engine.hasWallet()) throw new Error('Open this page in a browser with your wallet, or in your wallet app.')
-      setBusy('Connect your wallet')
-      await api.connect()
+      // A wallet that is already connected (its own browser reconnects by itself) is not asked again.
+      if (!engine.session.account) { setBusy('Connect your wallet'); await api.connect() }
       const address = engine.session.account
       if (!address) throw new Error('No wallet connected.')
       setBusy('Sign the message to prove this wallet is yours')
