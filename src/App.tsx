@@ -146,8 +146,7 @@ export default function App() {
     const t = setTimeout(() => setIntro('off'), 750); return () => clearTimeout(t)
   }, [wantIntro])
   // Opened from the home screen, Hagi goes straight into the app instead of the landing page.
-  // The mainnet beta has no landing page of its own either: past the gate, it is the app.
-  useEffect(() => { if (page === 'home' && (isStandalone() || CFG.mainnet)) location.replace('#/portfolio') }, [page])
+  useEffect(() => { if (page === 'home' && isStandalone()) location.replace('#/portfolio') }, [page])
   // The connect window opens from anywhere and closes itself once the account is ready.
   const [connecting, setConnecting] = useState(false)
   useEffect(() => { const f = () => setConnecting(true); addEventListener(CONNECT_EVENT, f); return () => removeEventListener(CONNECT_EVENT, f) }, [])

@@ -22,9 +22,14 @@ const isHell = () => /^(oculus|hellwindow)\./.test(location.hostname) || ['#/ocu
 
 // The mainnet beta is invite-only for now: everyone sees "coming soon", whitelisted wallets sign in past it.
 const BetaGate = lazy(() => import('./pages/BetaGate'))
+// On the beta the coming soon page is the landing page: it shows at the front door for everyone, and the
+// testnet landing page never renders there. Whitelisted wallets go from it into the app.
+const atDoor = () => { const h = location.hash.split('?')[0]; return h === '' || h === '#' || h === '#/' || h === '#/home' }
 function Gated() {
   const { passed, pass } = useBetaGate()
-  return passed ? <App /> : <Suspense fallback={null}><BetaGate onPass={pass} /></Suspense>
+  const [door, setDoor] = useState(atDoor)
+  useEffect(() => { const f = () => setDoor(atDoor()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  return passed && !door ? <App /> : <Suspense fallback={null}><BetaGate onPass={pass} /></Suspense>
 }
 
 function Root() {
