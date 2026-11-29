@@ -20,6 +20,10 @@ const isAdmin = () => location.hash.split('?')[0] === '#/admin'
 const Hell = lazy(() => import('./pages/Oculus'))
 const isHell = () => /^(oculus|hellwindow)\./.test(location.hostname) || ['#/oculus', '#/hell'].includes(location.hash.split('?')[0])
 
+// beta.hagitrade.xyz/whitelist: the application page for the mainnet beta. It needs no wallet and no app state.
+const Whitelist = lazy(() => import('./pages/Whitelist'))
+const isWhitelist = () => location.pathname.replace(/\/+$/, '') === '/whitelist'
+
 // The mainnet beta is invite-only for now: everyone sees "coming soon", whitelisted wallets sign in past it.
 const BetaGate = lazy(() => import('./pages/BetaGate'))
 // On the beta the coming soon page is the landing page: it shows at the front door for everyone, and the
@@ -36,6 +40,7 @@ function Root() {
   const [admin, setAdmin] = useState(isAdmin)
   const [hell, setHell] = useState(isHell)
   useEffect(() => { const f = () => { setAdmin(isAdmin()); setHell(isHell()) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  if (isWhitelist()) return <Suspense fallback={null}><Whitelist /></Suspense>
   if (hell) return <Suspense fallback={null}><Hell /></Suspense>
   return admin ? <Suspense fallback={null}><Admin /></Suspense> : <Store>{IS_MAINNET ? <Gated /> : <App />}</Store>
 }

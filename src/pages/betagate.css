@@ -10,3 +10,16 @@
 .bg8-wl button:hover,.bg8-wl button:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .bg8-err{font-size:15px;color:#b4552a;margin:12px auto 0;max-width:420px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.bg8-glow{animation:none}}
+/* ---------- whitelist application (/whitelist) ---------- */
+.wl8 .bg8-lg{color:inherit;text-decoration:none}
+.wl8 h1{font-size:clamp(56px,12vw,150px)}
+.wl8 form{display:flex;flex-direction:column;align-items:center;margin-top:clamp(28px,6vh,60px)}
+.wl8-in{all:unset;box-sizing:border-box;width:min(680px,88vw);text-align:center;color:var(--blue);font:inherit;font-weight:400;font-size:clamp(17px,2.1vw,26px);letter-spacing:-.02em;padding:14px 4px;border-bottom:1.5px solid rgba(86,110,186,.3);transition:border-color .15s}
+.wl8-in.sm{width:min(320px,70vw);font-size:clamp(16px,1.4vw,18px);margin-top:14px;border-bottom-color:rgba(86,110,186,.18)}
+.wl8-in::placeholder{color:var(--blue);opacity:.45}
+.wl8-in:focus{border-bottom-color:var(--blue)}
+.wl8-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl8-go{all:unset;box-sizing:border-box;cursor:pointer;margin-top:clamp(26px,5vh,44px);padding:14px 40px;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-weight:400;font-size:18px;letter-spacing:-.01em;transition:opacity .15s,transform .15s}
+.wl8-go:hover{opacity:.9}.wl8-go:active{transform:scale(.98)}.wl8-go:disabled{opacity:.55;cursor:default}
+.wl8-go:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wl8 .bg8-wl{max-width:520px;margin-left:auto;margin-right:auto;line-height:1.45}
