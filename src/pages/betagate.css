@@ -13,6 +13,8 @@
 /* ---------- whitelist application (/whitelist) ---------- */
 .wl8 .bg8-lg{color:inherit;text-decoration:none}
 .wl8 h1{font-size:clamp(56px,12vw,150px)}
+/* Longer headlines in other languages step down so they stay on one line. */
+.wl8 h1.long{font-size:clamp(30px,8.2vw,116px)}
 .wl8 form{display:flex;flex-direction:column;align-items:center;margin-top:clamp(30px,6vh,64px)}
 /* The address: "0x" then forty slots, two rows of twenty in groups of four. */
 .wl8-slots{--c:clamp(12.5px,2.55vw,30px);position:relative;display:flex;align-items:flex-start;gap:calc(var(--c)*.5);cursor:text;font-variant-numeric:tabular-nums;font-feature-settings:"zero" 1,"ss01" 1}
@@ -48,3 +50,7 @@
 .wl8-clear:hover,.wl8-clear:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .wl8 .bg8-wl{max-width:520px;margin-left:auto;margin-right:auto;line-height:1.45}
 @media (prefers-reduced-motion:reduce){.wl8-grid i.f,.wl8-slots.no{animation:none}}
+.wl8-langs{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:22px}
+.wl8-langs button{all:unset;cursor:pointer;font:inherit;font-size:15px;letter-spacing:-.01em;color:var(--blue);opacity:.5;padding:6px 2px}
+.wl8-langs button.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.wl8-langs button:hover,.wl8-langs button:focus-visible{opacity:1}
