@@ -40,10 +40,10 @@ export default function Whitelist() {
           <h1>{done === 'new' ? "You're in line." : 'Already in line.'}</h1>
           <p className="bg8-wl">{done === 'new' ? "We're letting wallets in a few at a time. If yours gets picked, it opens from the front page." : 'This wallet has applied before. One application is all you need.'}</p>
         </> : !open ? <>
-          <h1>Whitelist.</h1>
+          <h1>Enter BETA.</h1>
           <p className="bg8-wl">Applications aren't open right now.</p>
         </> : <>
-          <h1>Whitelist.</h1>
+          <h1>Enter BETA.</h1>
           <form onSubmit={apply} noValidate>
             <input className="wl8-in" value={address} onChange={e => setAddress(e.target.value)} placeholder="Paste your wallet address" aria-label="Wallet address" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} maxLength={42} inputMode="text" />
             <input className="wl8-in sm" value={handle} onChange={e => setHandle(e.target.value)} placeholder="X handle, if you like" aria-label="X handle (optional)" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} maxLength={16} />
