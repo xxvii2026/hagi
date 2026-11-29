@@ -1,7 +1,7 @@
 // Admin dashboard: what is happening on Hagi, read from public chain data and the relayer's status endpoint.
 // Everything shown here is already public on the explorer. Nothing private (notes, keys, who owns what) is read.
 import { useEffect, useMemo, useState } from 'react'
-import { createPublicClient, http, parseAbi, parseAbiItem, zeroAddress, type Hex } from 'viem'
+import { createPublicClient, createWalletClient, custom, http, parseAbi, parseAbiItem, zeroAddress, type Hex } from 'viem'
 import { CFG, chain } from '../chain'
 import { TOKENS, fmt, fromUnits, short, tokenByAddress } from '../data'
 
@@ -15,6 +15,60 @@ const E = {
   created: parseAbiItem('event BasketCreated(uint256 indexed id, address indexed creator, string name, address[] tokens, uint16[] weights)'),
   bought: parseAbiItem('event BasketBought(uint256 indexed id, uint64 buyers)'),
 }
+// ---------- beta whitelist applications ----------
+// Reads the applications sent from beta.hagitrade.xyz/whitelist. The admin wallet signs once to prove itself.
+// Letting a wallet in is still done by hand: copy the picked wallets into BETA_WHITELIST on Vercel and redeploy.
+type Applicant = { address: string; handle: string; time: number }
+function Applications() {
+  const [rows, setRows] = useState<Applicant[] | null>(null)
+  const [inList, setInList] = useState<string[]>([])
+  const [pick, setPick] = useState<Record<string, boolean>>({})
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const loadApps = async () => {
+    setMsg(''); setBusy(true)
+    try {
+      const eth = (window as unknown as { ethereum?: { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> } }).ethereum
+      if (!eth) throw new Error('No wallet found in this browser.')
+      const wal = createWalletClient({ transport: custom(eth) })
+      const [address] = await wal.requestAddresses()
+      const message = `Hagi admin sign-in\nAddress: ${address}\nTime: ${Date.now()}`
+      const signature = await wal.signMessage({ account: address, message })
+      const r = await fetch('/api/apply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'list', address, message, signature }) })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok || !j.rows) throw new Error(j.error || 'Could not load applications')
+      setRows(j.rows); setInList(j.whitelist || [])
+    } catch (e) { setMsg((e as Error).message?.split('\n')[0] || 'Could not load applications') } finally { setBusy(false) }
+  }
+  const picked = (rows ?? []).filter(r => pick[r.address] && !inList.includes(r.address)).map(r => r.address)
+  const copy = async () => {
+    const all = [...new Set([...inList, ...picked])].join(',')
+    try { await navigator.clipboard.writeText(all); setMsg(`Copied ${inList.length + picked.length} wallets. Paste them into BETA_WHITELIST on Vercel, then redeploy.`) } catch { setMsg(all) }
+  }
+  return (
+    <section className="card" style={{ marginBottom: 20 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <h2 style={{ margin: 0 }}>Beta whitelist applications{rows ? ` (${rows.length})` : ''}</h2>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {rows && <button className="btn sm" onClick={() => void copy()} disabled={!picked.length}>Copy list with {picked.length} picked</button>}
+          <button className="btn o sm" onClick={() => void loadApps()} disabled={busy}>{busy ? 'Check your wallet…' : rows ? 'Reload' : 'Load applications'}</button>
+        </div>
+      </div>
+      {msg && <p className="muted ad-note" style={{ wordBreak: 'break-all' }}>{msg}</p>}
+      {rows && (rows.length ? <div style={{ maxHeight: 420, overflow: 'auto', marginTop: 14 }}>
+        <table className="ad-t"><thead><tr><th>#</th><th>Applied</th><th>Wallet</th><th>X</th><th>Status</th></tr></thead>
+          <tbody>{rows.map((r, i) => { const isIn = inList.includes(r.address); return <tr key={r.address}>
+            <td className="muted">{i + 1}</td>
+            <td className="muted">{new Date(r.time).toLocaleString()}</td>
+            <td style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12.5 }}>{r.address}</td>
+            <td>{r.handle ? <a className="ad-x" href={`https://x.com/${r.handle}`} target="_blank" rel="noopener noreferrer">@{r.handle}</a> : <span className="muted">–</span>}</td>
+            <td>{isIn ? 'In' : <label style={{ cursor: 'pointer' }}><input type="checkbox" checked={!!pick[r.address]} onChange={e => setPick(p => ({ ...p, [r.address]: e.target.checked }))} /> Pick</label>}</td>
+          </tr> })}</tbody></table>
+      </div> : <p className="muted ad-note">No applications yet.</p>)}
+    </section>
+  )
+}
+
 const poolsAbi = parseAbi(['function pools(address token) view returns (uint128 reserveToken, uint128 reserveQuote)'])
 const balAbi = parseAbi(['function balanceOf(address) view returns (uint256)'])
 const adapterAbi = parseAbi(['function adapter() view returns (address)'])
@@ -244,6 +298,8 @@ export default function Admin() {
           <button className="btn o sm" onClick={() => void refresh()} disabled={busy}>{busy ? 'Loading…' : 'Refresh'}</button>
         </div>
       </header>
+
+      <Applications />
 
       {err && <div className="ad-alert bad">Couldn't load: {err}</div>}
       {!data && !err && <div className="card ad-load">Reading the chain…</div>}
