@@ -28,6 +28,8 @@ export default function BetaGate({ onPass }: { onPass: () => void }) {
 
   const signIn = async () => {
     setErr('')
+    // Already let in on this device: go straight to the dashboard.
+    if (engine.betaPass()) { location.hash = '#/portfolio'; onPass(); return }
     try {
       if (!engine.hasWallet()) throw new Error('Open this page in a browser with your wallet, or in your wallet app.')
       // A wallet that is already connected (its own browser reconnects by itself) is not asked again.
