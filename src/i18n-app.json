@@ -1903,5 +1903,15 @@
 "zh": "你的账户已经有名字了。",
 "es": "Tu cuenta ya tiene un nombre.",
 "fr": "Votre compte a déjà un nom."
+},
+"Quick picks": {
+"zh": "快速选择",
+"es": "Accesos rápidos",
+"fr": "Choix rapides"
+},
+"Kept on this device. Tap a private item to reveal it.": {
+"zh": "仅保存在这台设备上。点按私密项目即可查看。",
+"es": "Guardado en este dispositivo. Toca un elemento privado para verlo.",
+"fr": "Conservé sur cet appareil. Touchez un élément privé pour l’afficher."
 }
 }

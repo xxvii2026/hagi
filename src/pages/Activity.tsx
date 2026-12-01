@@ -51,7 +51,7 @@ export function Activity() {
   return (
     <div className="wrap one">
       <div className="bhd">
-        <div><h2><span>Activity,</span> for your eyes only.</h2><p>This list is kept on this device. Private items stay pixelated until you tap them.</p></div>
+        <div><h2><span>Activity,</span> for your eyes only.</h2><p>Kept on this device. Tap a private item to reveal it.</p></div>
       </div>
       <Card><ActivityList /></Card>
     </div>

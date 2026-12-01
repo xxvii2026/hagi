@@ -76,7 +76,7 @@ export function Portfolio({ run }: { run: Run }) {
           }, tab === 'shield' ? 'Shielded. Off the record now.' : 'Unshielded. Back on the record.') })}>
             {n <= 0 ? 'Enter an amount' : n > have ? 'Not enough ' + cur : tab === 'shield' && lim?.paused ? 'Deposits are paused' : tab === 'shield' && n > room + 1e-9 ? 'Over the beta limit' : (tab === 'shield' ? 'Shield ' : 'Unshield ') + fmt(n) + ' ' + cur}
           </button>}
-          {tab === 'shield' && lim && <p className="limit">Beta limit: <b>${fmt(Math.max(0, lim.perAddress - lim.mine))}</b> of ${fmt(lim.perAddress, 0)} left for this wallet. The vault holds ${fmt(lim.used, 0)} of its ${fmt(lim.total, 0)} cap.</p>}
+          {tab === 'shield' && lim && <p className="limit"><b>${fmt(Math.max(0, lim.perAddress - lim.mine))}</b> of ${fmt(lim.perAddress, 0)} left for this wallet. Vault: ${fmt(lim.used, 0)} of ${fmt(lim.total, 0)}.</p>}
           {tab === 'shield' && !CFG.mainnet && !s.claimed && <button className="link center" data-tour="faucet" onClick={faucet}>Claim 5,000 test USDG (one time)</button>}
   </>
 
@@ -136,7 +136,7 @@ export function Portfolio({ run }: { run: Run }) {
           ) : holdings.length === 0 ? (
             <div className="empty">
               <b>Nothing here yet</b>
-              <p>{CFG.mainnet ? (s.walletBal.USDG ? 'You have USDG in your wallet. Shield it to start.' : 'Send USDG and a little ETH for gas to your wallet on Robinhood Chain, then shield it. This is real money, and the beta is capped.')
+              <p>{CFG.mainnet ? (s.walletBal.USDG ? 'You have USDG in your wallet. Shield it to start.' : 'Send USDG and a little ETH for gas to your wallet on Robinhood Chain, then shield it.')
                 : Object.keys(s.walletBal).length ? 'You have test funds in your wallet. Make them private to start.' : (s.claimed ? 'Your wallet is empty. Add funds to get started.' : 'Claim free test USDG, then make it private. Nothing here is real money.')}</p>
               {CFG.mainnet && s.wallet && !s.walletBal.USDG && <p className="addr plain" style={{ wordBreak: 'break-all' }}>{s.wallet}</p>}
               {!CFG.mainnet && !Object.keys(s.walletBal).length && !s.claimed && <button className="btn sm" onClick={faucet}>Claim test USDG</button>}

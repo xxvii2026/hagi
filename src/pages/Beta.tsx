@@ -45,7 +45,7 @@ export function BetaNotice({ onAccept, onClose }: { onAccept: () => void; onClos
 }
 
 export function BetaBar() {
-  return <div className="betabar"><b>Mainnet beta.</b> Real money, unaudited contracts. Deposits are capped at ${fmt(CFG.limits?.perAddress ?? 100, 0)} per wallet.</div>
+  return <div className="betabar"><b>Mainnet beta.</b> Real money, not audited yet. ${fmt(CFG.limits?.perAddress ?? 100, 0)} cap per wallet.</div>
 }
 
 /** Shown on the beta address until the mainnet contracts are deployed. */
