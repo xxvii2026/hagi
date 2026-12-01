@@ -57,8 +57,8 @@ export function Send({ run }: { run: Run }) {
   useEffect(() => { if (s.hagiAddress) QRCode.toDataURL(s.hagiAddress, { margin: 1, width: 440, color: { dark: '#1b2140', light: '#ffffff' } }).then(setQr) }, [s.hagiAddress])
   const copy = async () => { try { await navigator.clipboard.writeText(s.hagiAddress ?? ''); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* clipboard blocked */ } }
   return (
-    <div className="wrap c">
-      <div className="ptitle"><h2><span>Send,</span> off the record.</h2><p>Pay a Hagi address privately, or any wallet without revealing yours.</p></div>
+    <div className={'wrap c' + ((tab === 'receive' && rmode === 'ghost') || (tab === 'send' && drop) ? '' : ' solo')}>
+      <div className="ptitle"><h2><span>Send,</span> off the record.</h2></div>
       <Card>
         <div className="tabs"><button className={tab === 'send' ? 'on' : ''} onClick={() => setTab('send')}>Send</button><button className={tab === 'receive' ? 'on' : ''} onClick={() => setTab('receive')}>Receive</button></div>
         {tab === 'send' ? <>
@@ -116,7 +116,7 @@ export function Send({ run }: { run: Run }) {
       <div className="col n">
         {tab === 'receive' && rmode === 'ghost' ? <Card title="How Ghost Addresses work"><p className="muted">A Ghost Address is a normal 0x address, so any wallet or exchange can pay it. Nothing links it to you or your wallet. When you claim, the money goes straight into your private balance, and only your Hagi account can ever claim from it.</p><p className="muted">The deposit itself is public, like any transfer. If you don’t want two deposits tied to each other, make a new address for each sender. Old addresses keep working.</p>{engine.ghostSwapEnabled() && <p className="muted">Pick a stock under Arrives as and you get a Ghost Swap address: whatever lands there turns into that stock when you claim, at the pool price at that moment.</p>}</Card>
         : tab === 'send' && drop ? <Card title="How drops work"><p className="muted">A drop splits what you put in into random slices behind one link. Whoever opens the link takes one slice straight into their private balance, first come, first served.</p><p className="muted">Nobody can see who made the drop or who took from it. Anyone with the link can grab, so share it where you mean to. You can take back whatever is left at any time.</p></Card>
-        : <Card title="Good to know"><p className="muted">Sending to a hagi1 address stays fully inside Hagi. Sending to a 0x wallet pays it straight from the vault: they see the amount arrive from Hagi, but not your wallet. One Hagi address receives USDG and all five stocks.</p></Card>}
+        : null}
       </div>
     </div>
   )

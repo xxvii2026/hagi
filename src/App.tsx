@@ -170,7 +170,7 @@ export default function App() {
         <a className="lg" href="#/home"><Mark leaf={dark ? '#ffffff' : undefined} secret />hagi</a>
         <nav className="links">{page === 'home'
           ? <>{[['check', 'Check your wallet'], ['how', 'How it works'], ['baskets', 'Baskets'], ['faq', 'Questions']].map(([id, t]) => <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}>{t}</button>)}<a href="#/docs">Docs</a></>
-          : <>{NAV.map(p => <a key={p} href={'#/' + p} className={p === page ? 'on' : ''}>{p[0].toUpperCase() + p.slice(1)}</a>)}<a href="#/docs" className={page === 'docs' ? 'on' : ''}>Docs</a></>}</nav>
+          : <>{NAV.map(p => <a key={p} href={'#/' + p} className={p === page ? 'on' : ''}>{p[0].toUpperCase() + p.slice(1)}</a>)}{!CFG.mainnet && <a href="#/docs" className={page === 'docs' ? 'on' : ''}>Docs</a>}</>}</nav>
         <div className="rt">
           {app && !CFG.mainnet && <button className="help" onClick={startTour} aria-label="Take the tour" title="Take the tour">?</button>}
           {app && <span className={'net' + (s.offline ? ' is-off' : '')}><i className={s.offline ? 'off' : ''} />{s.offline ? 'Can’t reach the chain' : s.syncing ? 'Syncing' : CFG.mainnet ? 'Mainnet beta' : 'Testnet'}</span>}
@@ -181,13 +181,13 @@ export default function App() {
         </div>
       </header>
       <PullToRefresh enabled={phone && ready && (page === 'portfolio' || page === 'activity')} onRefresh={api.refresh} />
-      {page === 'portfolio' && <InstallCard />}
+      {page === 'portfolio' && (!CFG.mainnet || ready) && <InstallCard />}
       {/* Remount when the query changes too, so links like Send vs Send?tab=receive open the right tab. */}
       {app && CFG.mainnet && <BetaBar />}
       <main key={page + (location.hash.split("?")[1] ?? "")} className="pg">
         {app && !LIVE ? <ComingSoon /> : page === 'baskets' && CFG.mainnet ? <Portfolio run={run} /> : page === 'home' ? <Landing /> : page === 'docs' ? <Docs /> : page === 'swap' ? <Swap run={run} /> : page === 'baskets' ? <Baskets run={run} /> : page === 'send' ? <Send run={run} /> : page === 'activity' ? <Activity /> : page === 'drop' ? <DropPage run={run} /> : <Portfolio run={run} />}
       </main>
-      {page !== 'home' && <footer className="foot"><span className="fm"><Mark size={18} /><b>hagi</b><span>Stocks, off the record.</span></span><span className="fl2"><a href="#/docs">Docs</a>{!CFG.mainnet && <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">Faucet</a>}<a href={CFG.explorer} target="_blank" rel="noopener noreferrer">Explorer</a><span>Robinhood Chain Testnet</span></span></footer>}
+      {page !== 'home' && <footer className="foot"><span className="fm"><Mark size={18} /><b>hagi</b><span>Stocks, off the record.</span></span><span className="fl2">{!CFG.mainnet && <a href="#/docs">Docs</a>}{!CFG.mainnet && <a href={FAUCET_URL} target="_blank" rel="noopener noreferrer">Faucet</a>}<a href={CFG.explorer} target="_blank" rel="noopener noreferrer">Explorer</a><span>{CFG.mainnet ? 'Robinhood Chain' : 'Robinhood Chain Testnet'}</span></span></footer>}
       {app && (
         <nav className="tabbar" aria-label="Hagi">
           {TABS.map(([p, label, icon]) => <a key={p} href={'#/' + p} className={p === page ? 'on' : ''} aria-current={p === page ? 'page' : undefined}><Icon name={icon} size={24} /><span>{label}</span></a>)}
