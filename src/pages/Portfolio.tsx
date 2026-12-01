@@ -76,7 +76,7 @@ export function Portfolio({ run }: { run: Run }) {
           }, tab === 'shield' ? 'Shielded. Off the record now.' : 'Unshielded. Back on the record.') })}>
             {n <= 0 ? 'Enter an amount' : n > have ? 'Not enough ' + cur : tab === 'shield' && lim?.paused ? 'Deposits are paused' : tab === 'shield' && n > room + 1e-9 ? 'Over the beta limit' : (tab === 'shield' ? 'Shield ' : 'Unshield ') + fmt(n) + ' ' + cur}
           </button>}
-          {tab === 'shield' && lim && <p className="limit"><b>${fmt(Math.max(0, lim.perAddress - lim.mine))}</b> of ${fmt(lim.perAddress, 0)} left for this wallet. Vault: ${fmt(lim.used, 0)} of ${fmt(lim.total, 0)}.</p>}
+          {tab === 'shield' && lim && <p className="limit"><b>${fmt(Math.max(0, lim.perAddress - lim.mine))}</b> of ${fmt(lim.perAddress, 0)} left for this wallet.</p>}
           {tab === 'shield' && !CFG.mainnet && !s.claimed && <button className="link center" data-tour="faucet" onClick={faucet}>Claim 5,000 test USDG (one time)</button>}
   </>
 
