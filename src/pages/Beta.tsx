@@ -44,10 +44,6 @@ export function BetaNotice({ onAccept, onClose }: { onAccept: () => void; onClos
   )
 }
 
-export function BetaBar() {
-  return <div className="betabar"><b>Mainnet beta.</b> Real money, not audited yet. ${fmt(CFG.limits?.perAddress ?? 100, 0)} cap per wallet.</div>
-}
-
 /** Shown on the beta address until the mainnet contracts are deployed. */
 export function ComingSoon() {
   return <div className="soon"><h2>The mainnet beta is almost here.</h2><p>We are finishing the last checks before it opens. Until then, you can try everything on testnet at hagitrade.xyz.</p></div>

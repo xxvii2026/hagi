@@ -1,7 +1,7 @@
 import { LangRoot, LangSwitch } from './i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CFG, FAUCET_URL, LIVE } from './chain'
-import { BetaBar, ComingSoon } from './pages/Beta'
+import { ComingSoon } from './pages/Beta'
 import * as engine from './engine'
 import { short } from './data'
 import { useStore } from './store'
@@ -183,7 +183,6 @@ export default function App() {
       <PullToRefresh enabled={phone && ready && (page === 'portfolio' || page === 'activity')} onRefresh={api.refresh} />
       {page === 'portfolio' && (!CFG.mainnet || ready) && <InstallCard />}
       {/* Remount when the query changes too, so links like Send vs Send?tab=receive open the right tab. */}
-      {app && CFG.mainnet && <BetaBar />}
       <main key={page + (location.hash.split("?")[1] ?? "")} className="pg">
         {app && !LIVE ? <ComingSoon /> : page === 'baskets' && CFG.mainnet ? <Portfolio run={run} /> : page === 'home' ? <Landing /> : page === 'docs' ? <Docs /> : page === 'swap' ? <Swap run={run} /> : page === 'baskets' ? <Baskets run={run} /> : page === 'send' ? <Send run={run} /> : page === 'activity' ? <Activity /> : page === 'drop' ? <DropPage run={run} /> : <Portfolio run={run} />}
       </main>
